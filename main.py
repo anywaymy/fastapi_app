@@ -1,6 +1,8 @@
 from fastapi import FastAPI, HTTPException, Query
 from typing import Optional
 from schemas import DogCreate, DogUpdate
+import uvicorn
+
 
 app = FastAPI()
 
@@ -47,7 +49,7 @@ def create_dog(dog: DogCreate):
         "breed": dog.breed
     })
 
-    return {"success": True, "message": "Сущность успешно добавлена"}
+    return {"success": True, "message": "Собака успешно добавлена"}
 
 
 # Обновить собаку
@@ -69,3 +71,7 @@ def delete_dog(dog_id: int):
             removed_dog = dogs.pop(index)
             return removed_dog
     raise HTTPException(status_code=404, detail="Собака не найдена")
+
+
+if __name__ == "__main__":
+    uvicorn.run("main:app", reload=True)
