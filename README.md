@@ -1,4 +1,4 @@
-# FASTAPI APP
+<h1 align="center">FASTAPI APP</h1>
 
 
 
