@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException, Query
-from typing import List, Optional
+from typing import Optional
 from schemas import DogCreate, DogUpdate
 
 app = FastAPI()
@@ -13,7 +13,7 @@ dogs = [
 ]
 
 
-# Получить список всех сущностей
+# Получить список всех собак
 @app.get("/dogs/", summary="Получить список собак", tags=["Собаки 🐕"])
 # Создал поиск по ключевым словам и ограничение видимых элементов
 def list_dogs(
@@ -29,7 +29,7 @@ def list_dogs(
     return result[:limit]
 
 
-# Получить одну сущность по ID
+# Получить одну собаку по ID
 @app.get("/dogs/{dog_id}", summary="Получить одну собаку по ID", tags=["Собаки 🐕"])
 def get_dog(dog_id: int):
     for dog in dogs:
@@ -38,7 +38,7 @@ def get_dog(dog_id: int):
     raise HTTPException(status_code=404, detail="Собака не найдена")
 
 
-# Создать новую сущность
+# Создать новую собаку
 @app.post("/dogs/", status_code=201, summary="Создать новую собаку", tags=["Собаки 🐕"])
 def create_dog(dog: DogCreate):
     dogs.append({
@@ -50,7 +50,7 @@ def create_dog(dog: DogCreate):
     return {"success": True, "message": "Сущность успешно добавлена"}
 
 
-# Обновить сущность
+# Обновить собаку
 @app.put("/dogs/{dog_id}", summary="Обновить собаку", tags=["Собаки 🐕"])
 def update_dog(dog_id: int, update: DogUpdate):
     for index, dog in enumerate(dogs):
@@ -61,7 +61,7 @@ def update_dog(dog_id: int, update: DogUpdate):
     raise HTTPException(status_code=404, detail="Собака не найдена")
 
 
-# Удалить сущность
+# Удалить собаку
 @app.delete("/dogs/{dog_id}", status_code=204, summary="Удалить собаку", tags=["Собаки 🐕"])
 def delete_dog(dog_id: int):
     for index, dog in enumerate(dogs):
